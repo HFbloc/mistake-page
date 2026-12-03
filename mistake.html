@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>??//REG-04_UNSEALED [CORRUPT]</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&family=Special+Elite&display=swap");
+
+      :root {
+        --bg-void: #010102;
+        --paper: #0b0a0e;
+        --ink: #b9b5c2;
+        --ink-dim: #534e5e;
+        --blood: #8c0d1f;
+        --blood-bright: #cf1934;
+        --smudge: rgba(140, 13, 31, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-void);
+        color: var(--ink);
+        font-family: "Courier Prime", monospace;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2.5rem 1rem;
+        overflow-x: hidden;
+        position: relative;
+        background-image:
+          radial-gradient(
+            circle at 18% 22%,
+            rgba(140, 13, 31, 0.08) 0%,
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 82% 78%,
+            rgba(35, 10, 18, 0.25) 0%,
+            transparent 50%
+          );
+      }
+
+      /* Heavy analog static & vignette */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(0, 0, 0, 0.25) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.98);
+        pointer-events: none;
+        z-index: 21;
+      }
+
+      .scuffed-sheet {
+        max-width: 730px;
+        width: 100%;
+        background: var(--paper);
+        border: 1px solid #1c1824;
+        border-left: 3px solid var(--blood);
+        padding: 2.4rem 2.3rem 2.8rem 2.6rem;
+        position: relative;
+        transform: rotate(-0.65deg);
+        box-shadow:
+          -6px 10px 0px rgba(140, 13, 31, 0.08),
+          0 30px 90px rgba(0, 0, 0, 0.98);
+      }
+
+      /* Torn / degraded top edge strip */
+      .torn-strip {
+        position: absolute;
+        top: -9px;
+        left: 14px;
+        right: 28px;
+        height: 10px;
+        background: repeating-linear-gradient(
+          90deg,
+          #14111b 0px,
+          #14111b 12px,
+          transparent 12px,
+          transparent 17px,
+          #1e1726 17px,
+          #1e1726 24px
+        );
+        opacity: 0.75;
+      }
+
+      /* Dried stain blotch */
+      .stain {
+        position: absolute;
+        width: 190px;
+        height: 150px;
+        right: 22px;
+        bottom: 55px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(125, 10, 26, 0.16) 0%,
+          rgba(70, 5, 15, 0.06) 52%,
+          transparent 74%
+        );
+        border-radius: 47% 53% 61% 39% / 44% 38% 62% 56%;
+        transform: rotate(19deg);
+        pointer-events: none;
+      }
+
+      .stain-top {
+        position: absolute;
+        width: 110px;
+        height: 75px;
+        left: 42%;
+        top: 18px;
+        background: radial-gradient(
+          circle,
+          rgba(90, 12, 22, 0.14) 0%,
+          transparent 70%
+        );
+        border-radius: 60% 40% 50% 50%;
+        pointer-events: none;
+      }
+
+      @keyframes twitch {
+        0%,
+        92%,
+        100% {
+          transform: translate(0, 0);
+          opacity: 0.95;
+        }
+        93% {
+          transform: translate(-2px, 1px);
+          opacity: 0.4;
+        }
+        94% {
+          transform: translate(2px, -1px);
+          opacity: 0.9;
+        }
+        96% {
+          transform: translate(0, 0);
+          opacity: 0.3;
+        }
+        97% {
+          transform: translate(-1px, 0);
+          opacity: 0.95;
+        }
+      }
+
+      @keyframes blinkHard {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .header-junk {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        border-bottom: 1px dashed #262030;
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.72rem;
+        color: var(--ink-dim);
+        letter-spacing: 0.08em;
+      }
+
+      .corrupt-stamp {
+        color: var(--blood-bright);
+        border: 1px solid var(--blood);
+        padding: 0.15rem 0.45rem;
+        transform: rotate(2.2deg);
+        font-weight: 700;
+        animation: twitch 4.5s infinite;
+        white-space: nowrap;
+      }
+
+      .doc-title {
+        font-family: "Special Elite", monospace;
+        font-size: 1.48rem;
+        color: #dedae6;
+        letter-spacing: 0.03em;
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .sub-meta {
+        font-size: 0.78rem;
+        color: #6b6478;
+        margin-bottom: 1.65rem;
+      }
+
+      .entry {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        font-size: 0.97rem;
+        line-height: 1.82;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Uneven paragraph indentation & slight misalignment like a rushed page */
+      .entry p:nth-child(2) {
+        margin-left: 0.65rem;
+      }
+
+      .entry p:nth-child(3) {
+        margin-right: 0.5rem;
+      }
+
+      .entry p:nth-child(5) {
+        margin-left: 0.4rem;
+      }
+
+      .strike {
+        text-decoration: line-through;
+        color: #575063;
+        opacity: 0.75;
+      }
+
+      .red-ink {
+        color: #d6243f;
+        font-weight: 700;
+      }
+
+      .scribble-insert {
+        font-family: "Reenie Beanie", cursive;
+        font-size: 1.42rem;
+        color: #c9263e;
+        display: inline-block;
+        transform: rotate(-1.8deg);
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+      }
+
+      .crooked-quote {
+        margin: 0.4rem 0.4rem 0.4rem 0.2rem;
+        padding: 0.95rem 1.15rem;
+        border-left: 2px solid var(--blood-bright);
+        background: rgba(140, 13, 31, 0.09);
+        transform: rotate(0.55deg);
+        color: #dbd4de;
+        font-style: italic;
+      }
+
+      .glitch-line {
+        font-size: 0.74rem;
+        color: #4f485c;
+        letter-spacing: 0.16em;
+        user-select: none;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .margin-scrawl {
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #241e2e;
+        transform: rotate(-0.9deg);
+      }
+
+      .margin-tag {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #6b6378;
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      .handwritten-note {
+        font-family: "Reenie Beanie", cursive;
+        font-size: 1.58rem;
+        line-height: 1.28;
+        color: #cf233d;
+        letter-spacing: 0.02em;
+      }
+
+      .footer-bits {
+        margin-top: 1.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.7rem;
+        color: #4b4557;
+        letter-spacing: 0.09em;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 7px;
+        height: 13px;
+        background: var(--blood-bright);
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blinkHard 0.9s infinite;
+      }
+
+      @media (max-width: 600px) {
+        .scuffed-sheet {
+          padding: 1.7rem 1.35rem 2rem 1.5rem;
+          transform: rotate(-0.3deg);
+        }
+        .doc-title {
+          font-size: 1.24rem;
+        }
+        .entry {
+          font-size: 0.92rem;
+        }
+        .handwritten-note {
+          font-size: 1.38rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scuffed-sheet">
+      <div class="torn-strip"></div>
+      <div class="stain"></div>
+      <div class="stain-top"></div>
+
+      <div class="header-junk">
+        <div>
+          LOG_ID: REG-04 // TIER_IV_CELLS<br />
+          RECOVERED: [??-??-????]
+        </div>
+        <div class="corrupt-stamp">FILE DAMAGED // 19%</div>
+      </div>
+
+      <h1 class="doc-title">
+        entry #22 - researcher <span class="strike">clarion</span>
+      </h1>
+      <div class="sub-meta">
+        seventeen days after hyrax fell &bull; written beside the lower holding
+        doors
+      </div>
+
+      <section class="entry">
+        <p>
+          upstairs theyre still drinking to it. you can hear them laughing
+          through the air vents—loud, ugly, drunk on the fact that hyrax finally
+          broke. they think because the hyrax banners burned, regitube is safe.
+          <span class="strike">god help them.</span> none of them have come down
+          to the fourth tier since the archmage bolted the iron doors behind
+          him.
+        </p>
+
+        <p>
+          i havent slept in three days. i keep staring at the six glass tanks in
+          the dark and asking myself what the hell he was thinking. those hyrax
+          mercenaries were the worst part of the war, the only reason it dragged
+          on as long as it did. everyone knew their faces. everyone was
+          terrified of what they could do on a battlefield. so when we finally
+          caught them,
+          <span class="red-ink"
+            >why didnt he just kill them and be done with it?</span
+          >
+        </p>
+
+        <p>
+          why drain them dry and grow six empty copies in the dark? things that
+          look like them, move like them, kill like them, except theres nothing
+          human left behind their eyes. no fear. no hesitation. no soul left to
+          hold the weapon back. when i cornered the archmage by the siphoning
+          pipes and asked why he needed monsters carrying the name of the hyrax
+          now that the war was over, he didnt even stop working. he just looked
+          at me like i was stupid and said,
+          <em>"a dog doesnt need to know why it bites."</em>
+          <span class="scribble-insert">&lt;-- he smiled when he said it.</span>
+
+          we crushed hyrax at the border, and our own archmage locked the real
+          slaughter inside the castle with us. regitube didnt fall to an army.
+          we won the war, and then we lost to ourselves.
+        </p>
+
+        <p>
+          two of the tanks cracked open an hour ago. i heard the glass hit the
+          floor, and then i heard footsteps familiar, unhurried footsteps
+          walking straight toward the stairs. they dont care which banner you
+          wear. they just hunt. if anyone finds this page after the screaming
+          stops,
+          <span class="red-ink">run.</span>
+        </p>
+
+        <div class="margin-scrawl">
+          <div class="handwritten-note">
+            the real ones are still locked in the cells down the hall, barely
+            breathing with whatever strength the siphons left in them. god help
+            them if they wake up and realize whats walking around upstairs
+            wearing their skin. i hope the fruits of my research may prove
+            helpful for them, i scattered their arsenal in the castle for them
+            to- dear god... THEY're here...
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-bits">
+        <span>END OF RECOVERED FRAGMENT</span>
+        <span>DO NOT OPEN THE LOWER DOORS<span class="cursor"></span></span>
+      </footer>
+    </main>
+  </body>
+</html>
